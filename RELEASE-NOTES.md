@@ -4,6 +4,38 @@ Newest first. Published by **Redline Aerials, LLC**.
 
 ---
 
+## 1.3.0
+
+**Flights are now copied off the ground station when the tablet starts up, and about every 10 minutes after
+that.**
+
+### What changed
+
+UAS Hangar used to copy new flight logs off the ground station every 15 minutes. It now does it:
+
+- **As soon as the tablet starts up** — after it is switched on or restarted, once it is unlocked.
+- **About every 10 minutes after that**, for as long as the tablet is on.
+- **When you finish setting the app up**, unless a copy is already running.
+
+"About" is deliberate. When the tablet is idle and unplugged, Android's battery saving can hold background
+work back for a while, exactly as it did with the old 15 minutes. Turning off battery optimisation for UAS
+Hangar (Home shows you if it is on) keeps the timing close.
+
+- **Updating from 1.2.0 switches over by itself.** The old 15-minute schedule is retired when the update
+  installs, and a harvest runs straight away.
+- **If two copies would overlap** — say you tap Harvest now while the timer fires — the second one waits and
+  tries again shortly, backing off if the first one runs long. The activity log notes it once rather than
+  every minute.
+- **"Last harvest" on Home** now moves only when a copy actually ran, whether the timer ran it or you did.
+- Archiving to your cloud storage is unchanged: every 30 minutes when there is a network.
+
+If you force-stop the app, or the tablet puts it into deep sleep, nothing runs until you open the app again
+or restart the tablet — the next start-up puts the schedule back.
+
+⚠️ **Nothing in this build had been run on a tablet when it was published.**
+
+---
+
 ## 1.2.0
 
 **A recovered flight now files under the day it was flown.**
