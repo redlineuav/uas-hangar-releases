@@ -4,6 +4,45 @@ Newest first. Published by **Redline Aerials, LLC**.
 
 ---
 
+## 1.4.0
+
+**Flights Auterion Mission Control recorded but never saved are now found — and, on a rooted tablet,
+recovered.**
+
+### What changed
+
+Mission Control records each connection to a private temporary file and turns it into a flight log when
+the connection closes, or the next time it opens if it was cut off. Occasionally it never does: the flight
+was recorded, but no flight log is ever written, so it never reaches the archive. Mission Control's own
+session list (`vehicle1.csv`) still shows the session.
+
+UAS Hangar now checks every session in that list against the flight logs it has seen:
+
+- **A session with no flight log is reported** — in the activity log (`UNSAVED`), as a notification, and
+  as an **Unsaved** row on Home for 14 days. A session is only judged once the next one has started and
+  settled, so a log Mission Control is still about to save is not reported.
+- **On a rooted tablet, the flight is recovered** from Mission Control's abandoned temporary file and
+  archived like any other flight, named with **`_recovered`** (time in UTC). The bytes are exactly what
+  Mission Control recorded; nothing in Mission Control is changed.
+- **Only this aircraft's flights are recovered.** A temporary file carrying another aircraft's Remote ID
+  is left alone, and while this aircraft's identity cannot be read nothing is recovered.
+- **A flight is never archived twice.** If Mission Control saves the flight after all, before or after
+  UAS Hangar recovers it, the two are recognised as one flight.
+- **Short pre-flight arms (under 30 seconds) are not reported** as lost flights.
+- **Flights from before the tablet's first harvest** are recovered only when they carry this aircraft's
+  Remote ID — so an update can bring back older flights the aircraft flew, but never someone else's.
+- **On a tablet without root**, the session is reported and has to be recovered by hand; the
+  notification says so.
+- The checks are based on the times inside each log, not the clock in the file names, so travelling
+  between time zones does not confuse them.
+
+The first harvest after updating reads each saved flight log once, which takes longer than usual; after
+that the check costs nothing extra.
+
+⚠️ **Nothing in this build had been run on a tablet when it was published.**
+
+---
+
 ## 1.3.0
 
 **Flights are now copied off the ground station when the tablet starts up, and about every 10 minutes after
