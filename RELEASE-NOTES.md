@@ -4,6 +4,27 @@ Newest first. Published by **Redline Aerials, LLC**.
 
 ---
 
+## 1.4.1
+
+**Fixes 1.4.0 on rooted tablets: the flights Mission Control never saved are now actually recovered.**
+
+### What changed
+
+On a rooted tablet, 1.4.0 could not see Mission Control's own files, so it recovered nothing and reported
+each unsaved session as "not recovered". Android keeps every app's private files out of sight of other
+apps, and 1.4.0's root access was still looking through UAS Hangar's eyes.
+
+- **1.4.1 reads Mission Control's files properly.** On its next harvest it recovers the flights 1.4.0
+  missed, and the **Unsaved** warning on Home clears by itself as each one is recovered.
+- **If Mission Control's files cannot be read at all**, UAS Hangar now says so in the activity log
+  instead of treating them as empty.
+- Tablets without root are unchanged: unsaved sessions are reported and have to be recovered by hand.
+
+✅ **Tested on a rooted tablet before publishing:** every flight 1.4.0 missed was recovered, each one
+byte-for-byte what Mission Control recorded.
+
+---
+
 ## 1.4.0
 
 **Flights Auterion Mission Control recorded but never saved are now found — and, on a rooted tablet,
